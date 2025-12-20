@@ -1,1 +1,97 @@
-Welcome to the Layers wiki!
+# Layers — Professional Image Annotation for MediaWiki
+
+<p align="center">
+  <img src="https://img.shields.io/badge/MediaWiki-1.39%2B-blue" alt="MediaWiki 1.39+">
+  <img src="https://img.shields.io/badge/PHP-8.1%2B-purple" alt="PHP 8.1+">
+  <img src="https://img.shields.io/badge/License-GPL--2.0-green" alt="GPL-2.0">
+  <img src="https://img.shields.io/badge/Tests-5%2C437%20Passing-brightgreen" alt="5,437 Tests">
+  <img src="https://img.shields.io/badge/Coverage-92%25-brightgreen" alt="92% Coverage">
+</p>
+
+**Layers** is a professional-grade, non-destructive image annotation system for MediaWiki. Add captions, callouts, highlights, shapes, and drawings to images **without modifying the original files**.
+
+---
+
+## ✨ Highlights
+
+| 🎨 **Professional Tools** | 🔒 **Non-Destructive** | ♿ **Accessible** |
+|---------------------------|------------------------|------------------|
+| 13 drawing tools, style presets, alignment & distribution | Original images never modified | WCAG 2.1 compliant, full keyboard support |
+
+---
+
+## 📚 Wiki Contents
+
+### Getting Started
+- [[Installation]] — Download, configure, and set up Layers
+- [[Quick Start Guide]] — Create your first annotation in 5 minutes
+- [[Configuration Reference]] — All configuration parameters explained
+
+### User Guide
+- [[Drawing Tools]] — Complete guide to all 13 tools
+- [[Keyboard Shortcuts]] — Master the keyboard for faster editing
+- [[Style Presets]] — Save and reuse style configurations
+- [[Named Layer Sets]] — Multiple annotation sets per image
+- [[Alignment and Distribution]] — Professional layout tools
+
+### Developer Documentation
+- [[Architecture Overview]] — System design and code organization
+- [[API Reference]] — Backend API endpoints and contracts
+- [[Frontend Architecture]] — JavaScript module structure
+- [[Contributing Guide]] — How to contribute to Layers
+- [[Testing Guide]] — Running and writing tests
+
+### Reference
+- [[Wikitext Syntax]] — Using layers in wiki pages
+- [[Permissions]] — User rights and group configuration
+- [[Troubleshooting]] — Common issues and solutions
+- [[FAQ]] — Frequently asked questions
+- [[Changelog]] — Version history
+
+---
+
+## 🚀 Quick Links
+
+| Resource | Description |
+|----------|-------------|
+| [GitHub Repository](https://github.com/slickdexic/Layers) | Source code and issue tracker |
+| [README](https://github.com/slickdexic/Layers/blob/main/README.md) | Project overview |
+| [CHANGELOG](https://github.com/slickdexic/Layers/blob/main/CHANGELOG.md) | Version history |
+| [Issue Tracker](https://github.com/slickdexic/Layers/issues) | Report bugs or request features |
+
+---
+
+## 📊 Project Status
+
+| Metric | Value |
+|--------|-------|
+| **Version** | 1.1.6 |
+| **Release Date** | December 20, 2025 |
+| **Test Suites** | 107 |
+| **Total Tests** | 5,437 |
+| **Code Coverage** | ~92% |
+| **JavaScript Files** | 85+ |
+| **ES6 Classes** | 76+ |
+
+---
+
+## 🎯 Use Cases
+
+- **Educational Content** — Annotate diagrams, label anatomy, highlight key concepts
+- **Documentation** — Add numbered steps, highlight UI elements
+- **Privacy Protection** — Blur faces, license plates, sensitive information
+- **Maps & Geography** — Add markers, routes, region highlights
+- **Scientific Imagery** — Label specimens, mark measurement points
+- **Collaborative Review** — Multiple annotators with named layer sets
+
+---
+
+## 💡 Inspired By
+
+Layers draws inspiration from industry-leading design tools:
+
+- [Figma](https://www.figma.com/) — Collaborative design
+- [Canva](https://www.canva.com/) — Accessible design tools
+- [Adobe Photoshop](https://www.adobe.com/products/photoshop.html) — Professional image editing
+
+Users familiar with these tools will feel right at home with Layers.
