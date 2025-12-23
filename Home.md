@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/MediaWiki-1.39%2B-blue" alt="MediaWiki 1.39+">
   <img src="https://img.shields.io/badge/PHP-8.1%2B-purple" alt="PHP 8.1+">
   <img src="https://img.shields.io/badge/License-GPL--2.0-green" alt="GPL-2.0">
-  <img src="https://img.shields.io/badge/Tests-5%2C766%20Passing-brightgreen" alt="5,766 Tests">
+  <img src="https://img.shields.io/badge/Tests-6%2C479%20Passing-brightgreen" alt="6,479 Tests">
   <img src="https://img.shields.io/badge/Coverage-92%25-brightgreen" alt="92% Coverage">
 </p>
 
@@ -17,6 +17,16 @@
 | 🎨 **Professional Tools** | 🔒 **Non-Destructive** | ♿ **Accessible** |
 |---------------------------|------------------------|------------------|
 | 13 drawing tools, style presets, alignment & distribution | Original images never modified | WCAG 2.1 compliant, full keyboard support |
+
+---
+
+## 🆕 What's New in v1.2
+
+- **Deep Linking to Editor** — Open the editor with a specific layer set via URL parameters
+- **Fullscreen Lightbox Viewer** — View annotated images in a modal overlay
+- **Wikitext Link Options** — Control click behavior with `layerslink=editor` or `layerslink=viewer`
+
+See [[Changelog]] for full details.
 
 ---
 
@@ -65,13 +75,14 @@
 
 | Metric | Value |
 |--------|-------|
-| **Version** | 1.1.9 |
-| **Release Date** | December 21, 2025 |
-| **Test Suites** | 115 |
-| **Total Tests** | 5,766 |
-| **Code Coverage** | ~92% |
-| **JavaScript Files** | 85+ |
-| **ES6 Classes** | 76+ |
+| **Version (main)** | 1.2.1 |
+| **Version (REL1_39)** | 1.1.13 |
+| **Release Date** | December 23, 2025 |
+| **Test Suites** | 125 |
+| **Total Tests** | 6,479 |
+| **Code Coverage** | 92% |
+| **JavaScript Files** | 96 |
+| **ES6 Classes** | 87 |
 
 ---
 

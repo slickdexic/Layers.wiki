@@ -4,6 +4,97 @@ Version history for the Layers extension.
 
 ---
 
+## Version 1.2.1 (December 23, 2025)
+
+### Bug Fixes
+- **Fixed corner radius scaling on article pages** — Shape corner radii (`cornerRadius`, `pointRadius`, `valleyRadius`) now scale correctly when images are resized in article view. Stars, polygons, textboxes, and rounded rectangles display properly at all sizes.
+
+### Developer Experience
+- **Docker-based PHP test scripts** — New npm scripts `test:php:docker` and `fix:php:docker` for Windows developers with composer conflicts
+
+### Testing
+- E2E test stability improvements
+
+---
+
+## Version 1.2.0 (December 22, 2025)
+
+### New Features
+- **Deep Linking to Editor** — URL parameters allow opening the editor with a specific layer set pre-loaded:
+  - `?action=editlayers&setname=anatomy` — Opens editor with "anatomy" layer set
+  - Also supports `layerset` and `layers` parameter aliases
+  - Set name validation: alphanumeric, hyphens, and underscores only (max 50 chars)
+
+- **Wikitext Link Options** — New `layerslink` parameter for controlling click behavior:
+  - `[[File:Example.jpg|layers=setname|layerslink=editor]]` — Opens layer editor
+  - `[[File:Example.jpg|layers=setname|layerslink=viewer]]` — Opens fullscreen lightbox
+  - `[[File:Example.jpg|layers=setname|layerslink=lightbox]]` — Alias for viewer mode
+  - Default behavior (no layerslink): Standard MediaWiki link to File page
+
+- **Fullscreen Lightbox Viewer** — New modal viewer for viewing layered images:
+  - Keyboard accessible: Escape key closes the lightbox
+  - Click outside image to close
+  - Loading states and error handling
+  - Proper accessibility attributes (ARIA)
+
+---
+
+## Version 1.1.13-REL1_39 (December 23, 2025)
+
+### Bug Fixes
+- **Fixed corner radius scaling on article pages** — Backport of the corner radius scaling fix from v1.2.1. Shape corner radii now scale correctly when images are resized in article view.
+
+> **Note:** This is a maintenance release for the REL1_39 branch (MediaWiki 1.39-1.43).
+
+---
+
+## Version 1.1.12 (December 22, 2025)
+
+### Code Quality
+- **Memory leak prevention** — Added timeout tracking to `APIManager.js` and `ImageLoader.js` with proper cleanup in `destroy()` methods
+- **Reduced god classes** — Removed 189 lines of dead code from `LayersValidator.js` (1,036 → 843 lines)
+- **Magic numbers extracted** — Added `TIMING` section to `LayersConstants.js` with 9 named delay constants
+
+### Testing
+- **6,479 tests passing** (+142 from v1.1.11)
+- **92% statement coverage**, 80% branch coverage
+- Added tests for new TIMING constants
+
+### Documentation
+- Added deep linking feature request to `FUTURE_IMPROVEMENTS.md`
+- Added lightbox viewer feature request
+- Added 8 world-class feature ideas (templates, AI, collaboration, etc.)
+
+---
+
+## Version 1.1.11 (December 22, 2025)
+
+### Bug Fixes
+- **Fixed ToolStyles.js constructor initialization order** — Fixed crash when `initialStyle` was provided
+
+### Testing
+- **6,337 tests passing** (+238 from v1.1.10)
+- **92% statement coverage**, 80% branch coverage
+- Added comprehensive tests for APIErrorHandler, NamespaceHelper, ToolStyles, LayersViewer
+
+---
+
+## Version 1.1.10 (December 21, 2025)
+
+### Security
+- **Removed SVG from allowed image imports** — SVG files can contain embedded JavaScript (XSS risk). Removed from allowed MIME types for security. Users requiring SVG support should implement proper sanitization.
+
+### Bug Fixes
+- **Fixed foreign repository file lookup** — Delete and Rename APIs now properly find files from foreign repositories like Wikimedia Commons
+
+### Code Quality
+- **Improved Jest coverage configuration** — Now tracks all source directories for accurate coverage reporting
+
+### Documentation
+- Updated `codebase_review.md`, `improvement_plan.md`, and `README.md` with accurate metrics
+
+---
+
 ## Version 1.1.9 (December 21, 2025)
 
 ### Bug Fixes
