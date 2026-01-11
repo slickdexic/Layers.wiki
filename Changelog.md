@@ -4,6 +4,63 @@ Version history for the Layers extension.
 
 ---
 
+## Version 1.5.4 (January 11, 2026)
+
+### Added
+- **Marker Tool** — New annotation tool for numbered/lettered sequence markers
+  - Styles: Circled numbers (①②③), Letters (A B C), Parentheses ((1)(2)(3)), Plain (1. 2. 3.), Circled letters (Ⓐ Ⓑ Ⓒ)
+  - Optional arrow/leader lines pointing to target locations
+  - Auto-numbering for sequential markers
+  - Full shadow support with all shadow controls
+  - Keyboard shortcut: M
+
+- **Dimension Tool** — Technical measurement annotation tool
+  - End styles: Arrow, Tick, Dot, None
+  - Text positions: Above, Below, Center
+  - Orientation: Free, Horizontal, Vertical
+  - Tolerance display: Symmetric (±), Deviation (+/-), Limits (min-max), Basic
+  - Configurable units, scale, and precision
+  - Extension lines with adjustable length
+  - Keyboard shortcut: D
+
+### Fixed
+- **Marker Shadow Controls** — Shadow offset, spread, and blur now properly affect marker layers
+  - MarkerRenderer now integrates with ShadowRenderer for consistent shadow rendering
+
+### Changed
+- **CanvasManager.js Refactored** — Reduced from 2,072 to 1,927 lines (now under 2K limit)
+  - Removed deprecated fallback code and dead branches
+
+### Tests
+- **Test Count** — 8,603 tests passing (144 suites)
+- **Coverage** — 94.53% statement, 83.16% branch
+
+---
+
+## Version 1.5.3 (January 9, 2026)
+
+### Added
+- **Shape Library with 374 Shapes** — Comprehensive built-in shape library with searchable categories
+  - 10 categories: Arrows, Basic Shapes, Callouts, Flowchart, ISO 7010 Mandatory, ISO 7010 Prohibition, ISO 7010 Warning, Math, Miscellaneous, Stars & Banners
+  - Professional ISO 7010 safety symbols (warning, prohibition, mandatory signs)
+  - All shapes render as crisp SVG vectors that scale without quality loss
+  - Search by name or browse by category
+  - **More shapes to come soon!**
+
+### Fixed
+- **Shape Rendering Performance** — Fixed critical performance issue with custom shape rendering
+  - Added pending load tracking to prevent duplicate image loads during drag/resize
+  - Eliminated cascade of async loads that caused canvas white screen crashes
+  - Shape images now cache efficiently with compact cache keys
+  - Smooth dragging and resizing for all custom shapes
+
+### Changed
+- **Aspect Ratio for Images/Shapes** — Images and custom shapes now maintain aspect ratio by default
+  - Hold Shift to allow free-form resizing (inverted from standard shapes)
+  - Matches expected behavior for imported images and library shapes
+
+---
+
 ## Version 1.5.2 (January 7, 2026)
 
 ### Tests
