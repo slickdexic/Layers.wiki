@@ -4,6 +4,31 @@ Version history for the Layers extension.
 
 ---
 
+## Version 1.5.13 (January 18, 2026)
+
+### Added
+- **Inline Canvas Text Editing** — Figma/Canva-style direct text editing on the canvas
+  - Double-click any text or textbox layer to edit in place
+  - HTML textarea overlay matches layer position, size, and styling
+  - Real-time preview while typing
+  - Keyboard shortcuts: Enter to confirm (text), Ctrl+Enter (textbox), Escape to cancel
+  - Mobile keyboard optimization with Visual Viewport API support
+  - Full Unicode and special character support
+
+---
+
+## Version 1.5.12 (January 17, 2026)
+
+### Added
+- **Emoji Picker** — New toolbar button opens a searchable emoji library with 2,817 Noto Color Emoji SVGs
+  - Lazy-loaded SVG thumbnails using IntersectionObserver for performance
+  - 19 well-organized categories: Smileys, Gestures, People, Animals, Nature, Food, Travel, Places, Weather, Sports, Entertainment, Objects, Hearts, Symbols, Zodiac, Arrows, Warnings, Household, Miscellaneous
+  - Full-text search with descriptive names and keywords
+  - Gradient colors preserved in SVG thumbnails
+  - Lightweight index architecture: 196.7KB metadata, SVGs loaded on-demand
+
+---
+
 ## Version 1.5.11 (January 17, 2026)
 
 ### Added
