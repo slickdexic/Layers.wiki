@@ -4,8 +4,8 @@
   <img src="https://img.shields.io/badge/MediaWiki-1.44%2B-blue" alt="MediaWiki 1.44+">
   <img src="https://img.shields.io/badge/PHP-8.1%2B-purple" alt="PHP 8.1+">
   <img src="https://img.shields.io/badge/License-GPL--2.0-green" alt="GPL-2.0">
-  <img src="https://img.shields.io/badge/Tests-9%2C995%20passing-brightgreen" alt="9,995 Tests">
-  <img src="https://img.shields.io/badge/Coverage-92.25%25-brightgreen" alt="92.25% Coverage">
+  <img src="https://img.shields.io/badge/Tests-10%2C150%20passing-brightgreen" alt="10,150 Tests">
+  <img src="https://img.shields.io/badge/Coverage-92.96%25-brightgreen" alt="92.96% Coverage">
 </p>
 
 **Layers** is a professional-grade, non-destructive image annotation system for MediaWiki. Add captions, callouts, highlights, shapes, and drawings to images **without modifying the original files**.
@@ -24,7 +24,7 @@
 
 - **Inline Text Editor Fix** — Fixed text duplication bug when using floating toolbar during inline text editing
 - **Empty Slide Overlay Fix** — Fixed missing edit overlay on empty slides and added i18n messages
-- **9,995 tests passing** (156 suites), 92.25% statement coverage, 82.47% branch coverage
+- **10,150 tests passing** (156 suites), 92.96% statement coverage, 83.27% branch coverage
 
 ### Previous v1.5.27 Highlights
 
@@ -235,8 +235,8 @@ See [[Changelog]] for full details.
 | **Test Suites** | 156 |
 | **Total Tests** | 9,994 |
 | **PHPUnit Test Files** | 24 |
-| **Statement Coverage** | 92.24% |
-| **Branch Coverage** | 82.47% |
+| **Statement Coverage** | 92.96% |
+| **Branch Coverage** | 83.27% |
 | **JavaScript Files** | 126 |
 | **ES6 Classes** | 100+ |
 | **God Classes** | 20 (3 generated data, 17 hand-written) |
