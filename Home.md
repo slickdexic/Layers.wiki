@@ -4,8 +4,8 @@
   <img src="https://img.shields.io/badge/MediaWiki-1.44%2B-blue" alt="MediaWiki 1.44+">
   <img src="https://img.shields.io/badge/PHP-8.1%2B-purple" alt="PHP 8.1+">
   <img src="https://img.shields.io/badge/License-GPL--2.0-green" alt="GPL-2.0">
-  <img src="https://img.shields.io/badge/Tests-10%2C643%20passing-brightgreen" alt="10,643 Tests">
-  <img src="https://img.shields.io/badge/Coverage-94%25-brightgreen" alt="94% Coverage">
+  <img src="https://img.shields.io/badge/Tests-10%2C667%20passing-brightgreen" alt="10,667 Tests">
+  <img src="https://img.shields.io/badge/Coverage-95.9%25-brightgreen" alt="95.9% Coverage">
 </p>
 
 **Layers** is a professional-grade, non-destructive image annotation system for MediaWiki. Add captions, callouts, highlights, shapes, and drawings to images **without modifying the original files**.
@@ -20,7 +20,13 @@
 
 ---
 
-## 🆕 What's New in v1.5.35
+## 🆕 What's New in v1.5.36
+
+- **Documentation Accuracy Audit** — All documentation now reflects verified January 27, 2026 metrics
+- **Code Quality Fix** — Added error logging to silent .catch() block in LayersEditor.js
+- **Critical Review v42** — Comprehensive codebase audit scoring 8.6/10 overall
+
+### Previous v1.5.35 Highlights
 
 - **Version Consistency** — Fixed version number inconsistencies across all project files
 - **Documentation Audit** — Updated all stale metrics in documentation
@@ -32,7 +38,7 @@
 - **Draft Recovery Fix** — Fixed false draft recovery prompts
 - **Layer Panel Header** — Redesigned with full Layers logo branding
 - **Canvas Accessibility** — Completed P3.5 accessibility improvements
-- **10,643 tests passing** (157 suites), 94%+ statement coverage, 84%+ branch coverage
+- **10,667 tests passing** (157 suites), 95.86% statement coverage, 85.40% branch coverage
 
 ### Previous v1.5.30 Highlights
 
@@ -198,7 +204,7 @@ See [[Changelog]] for full details.
 - [[Configuration Reference]] — All configuration parameters explained
 
 ### User Guide
-- [[Drawing Tools]] — Complete guide to all 13 tools
+- [[Drawing Tools]] — Complete guide to all 15 tools
 - [[Keyboard Shortcuts]] — Master the keyboard for faster editing
 - [[Style Presets]] — Save and reuse style configurations
 - [[Named Layer Sets]] — Multiple annotation sets per image
@@ -235,21 +241,21 @@ See [[Changelog]] for full details.
 
 | Metric | Value |
 |--------|-------|
-| **Version (main)** | 1.5.35 |
+| **Version (main)** | 1.5.36 |
 | **Version (REL1_43)** | 1.5.26-REL1_43 |
 | **Version (REL1_39)** | 1.1.14 |
-| **Release Date** | January 26, 2026 |
+| **Release Date** | January 27, 2026 |
 | **Test Suites** | 157 |
-| **Total Tests** | 10,643 |
+| **Total Tests** | 10,667 |
 | **PHPUnit Test Files** | 24 |
-| **Statement Coverage** | 94.45% |
-| **Branch Coverage** | 84.87% |
-| **Function Coverage** | 92.55% |
-| **Line Coverage** | 94.59% |
-| **JavaScript Files** | 127 |
-| **ES6 Classes** | 127 |
-| **God Classes** | 23 (3 generated, 18 JS, 2 PHP) |
-| **i18n Messages** | 697 |
+| **Statement Coverage** | 95.86% |
+| **Branch Coverage** | 85.40% |
+| **Function Coverage** | 93.99% |
+| **Line Coverage** | 95.97% |
+| **JavaScript Files** | 126 |
+| **ES6 Classes** | 126 |
+| **God Classes** | 19 (2 generated, 17 JS, 2 PHP) |
+| **i18n Messages** | ~718 |
 
 ---
 
