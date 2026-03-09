@@ -2,6 +2,34 @@
 
 All notable changes to the Layers MediaWiki Extension will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+- **Thumbnail Shadow Parity** — `ThumbnailRenderer.php` now renders polygon and star shadows in server-generated thumbnails, matching editor and viewer output.
+- **Custom Shape Spread Shadow Allocation** — `CustomShapeRenderer.js` now sizes the temporary spread-shadow canvas from the actual draw bounds instead of using oversized fixed offsets.
+
+### Documentation
+- **Metrics synchronization** — Updated core docs to the March 9, 2026 audited repository totals: 11,250 Jest tests in 163 suites, 143 JS source files, ~99,699 JS source lines, 41 PHP production files, ~15,122 PHP lines, and 832 i18n keys.
+- **Branch/support sync** — Refreshed install, architecture, and support-policy docs so `main`, `REL1_43`, and `REL1_39` all reflect the current 1.5.59 branch state.
+
+### Tests
+- Added PHPUnit regression coverage for polygon/star thumbnail shadow generation.
+- Tightened Jest coverage around custom-shape spread-shadow temp canvas sizing.
+
+## [1.5.59] - 2026-03-04
+
+### Fixed
+- **RichText Font Size Cap** (P2-085) — `RichTextToolbar.js` inline canvas toolbar capped per-run font sizes at 200px. Raised to 1,000px to match the layer-level limit. `ServerSideLayerValidator.php` richText per-run fontSize max also raised from 500 to 1,000 for consistency.
+- **Arrow Key Nudge for Endpoint Layers** (P2-084) — `EventManager.nudgeSelectedLayers()` previously moved only `x/y`. Dimension, line, and arrow layers use `x1/y1/x2/y2`; nudge now dispatches the correct coordinate model for each layer type.
+- **ThumbnailRenderer TextBox Stroke Bleed** (P2-076) — After drawing the bounding rectangle, ImageMagick retained the stroke color. Added `-stroke none -strokewidth 0` reset before the text `-annotate` command in `buildTextBoxArguments()`.
+- **ThumbnailRenderer Missing Ellipse Shadow** (P2-077) — `buildEllipseArguments()` had no shadow support. Added the standard shadow block matching `buildCircleArguments()`. Ellipse shadows now render in server-side thumbnails.
+- **AlignmentController Missing Dimension/Marker Types** (P2-078) — `getLayerBounds()` and `moveLayer()` lacked a `dimension` case (uses `x1/y1/x2/y2` not `x/y`) and a `marker` case (centered circle at `x/y/size`). Alignment operations now produce correct results for all layer types.
+
+### Technical Details
+- All 11,260 tests pass (163 test suites) ✅
+- Coverage: 95.19% statements, 84.96% branches
+- God classes: 17 (13 hand-written JS, 2 generated, 2 PHP)
+
 ## [1.5.58] - 2026-02-17
 
 ### Fixed
@@ -56,7 +84,7 @@ All notable changes to the Layers MediaWiki Extension will be documented in this
 - All 11,152 tests pass (164 test suites) ✅
 - Grade upgraded from A- to A with zero open code issues
 
-## [1.5.55] - 2025-07-23
+## [1.5.55] - 2026-02-10
 
 ### Added
 - **Abort Handling Toggle** — Added optional `$wgLayersRejectAbortedRequests` (and `editor.config.rejectAbortedRequests`) to surface aborted API requests as rejections during debugging. Default remains false to preserve existing behavior.
@@ -155,6 +183,16 @@ All notable changes to the Layers MediaWiki Extension will be documented in this
 - PHP test suite: 0 failures (was 11), 134 structural errors (MW core dependencies), 549 tests, 765 assertions
 - All 11,140 JS tests pass (164 test suites) ✅
 - ESLint: 0 errors (was 1), phpcs: 0 errors (was 29 line-ending issues)
+
+## [1.5.54] - 2026-02-09
+
+### Fixed
+- **Iframe Modal X-Frame-Options** — Fixed Firefox security error when opening modal editor from article pages. MediaWiki's default `X-Frame-Options` header blocked the iframe. Added `allowClickjacking()` call when `?modal=1` is present.
+
+## [1.5.53] - 2026-02-09
+
+### Fixed
+- **Toolbar Font Size Not Persisted** — When editing a textbox and changing font size via the floating toolbar, `layer.fontSize` was not updated (only richText runs stored the value). Toolbar showed the old value when re-editing. Added `_extractDominantFontSize()` to update `layer.fontSize` from richText runs on finish.
 
 ## [1.5.52] - 2026-02-05
 
@@ -554,6 +592,15 @@ All notable changes to the Layers MediaWiki Extension will be documented in this
 - Test coverage: 94.65% statement, 84.49% branch, 92.93% function, 94.77% line
 - God Class Reduction Initiative complete: reduced from 20 to 12 god classes
 - ESLint passes on all modified files
+
+---
+
+## [1.5.37] - 2026-01-28
+
+### Fixed
+- **Text Loss on Vertical Align Change** — Fixed text loss when changing `verticalAlign` during inline textbox editing.
+- **Vertical Alignment During Editing** — Vertical alignment now applied visually during inline text editing.
+- **Slide Viewer Layer Order** — Fixed reversed layer order in slide viewer rendering.
 
 ---
 
@@ -1043,6 +1090,15 @@ All notable changes to the Layers MediaWiki Extension will be documented in this
 - New icons in `IconFactory.js`: `createPencilIcon()`, `createFullscreenIcon()`
 
 ---
+
+## [1.5.14] - 2026-01-18
+
+### Added
+- **Floating Text Formatting Toolbar** — Added draggable floating toolbar for inline text editing with font family, font size, bold, italic, text alignment, and color controls.
+
+### Fixed
+- **Focus/Blur Issues** — Fixed focus and blur handling with font selector and color picker in inline text editor.
+- **Textbox Background Visibility** — Fixed textbox background visibility bug during inline editing.
 
 ## [1.5.13] - 2026-01-18
 
