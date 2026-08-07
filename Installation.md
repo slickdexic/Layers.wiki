@@ -18,11 +18,15 @@ This guide covers downloading, configuring, and setting up the Layers extension 
 
 | MediaWiki Version | Branch | Current Version | Notes |
 |-------------------|--------|-----------------|-------|
-| 1.44+ | **`main`** | 1.5.81 | Primary branch |
-| 1.43.x (LTS) | `REL1_43` | 1.5.66-REL1_43 | Current LTS |
-| 1.39.x - 1.42.x | `REL1_39` | 1.5.66-REL1_39 | Previous LTS |
+| 1.44+ | **`main`** | 1.5.83 | Primary branch |
+| 1.43.x (LTS) | `REL1_43` | 1.5.68-REL1_43 | Current LTS; receives security backports |
+| 1.39.x - 1.42.x | `REL1_39` | 1.5.67-REL1_39 | **Unmaintained** — see below |
 
-> **Note:** MediaWiki 1.39 LTS reached end-of-life on December 31, 2025. The REL1_39 branch is still supported for users on MW 1.39-1.42, but users should plan to upgrade to MW 1.43+ and switch to the REL1_43 branch.
+> ⚠️ **`REL1_39` is no longer maintained.** MediaWiki 1.39 reached end-of-life on
+> December 31, 2025. The branch is left in place for existing installs but
+> receives no fixes of any kind, **including security fixes** — several that are
+> already fixed on `main` and `REL1_43` remain present there. If you are on
+> MediaWiki 1.39–1.42, upgrade to 1.43+ and switch to `REL1_43`.
 
 ---
 
@@ -121,9 +125,10 @@ $wgLayersMaxNamedSets = 25;
 // Enable debug logging (default: false)
 $wgLayersDebug = true;
 
-// Rate limiting for saves
-$wgRateLimits['editlayers-save']['user'] = [ 30, 3600 ];     // 30 per hour
-$wgRateLimits['editlayers-save']['newbie'] = [ 5, 3600 ];    // 5 per hour for new users
+// Rate limiting. Sensible defaults ship with the extension since v1.5.83;
+// anything set here overrides them per group.
+$wgRateLimits['editlayers-save']['user'] = [ 60, 60 ];
+$wgRateLimits['editlayers-render']['user'] = [ 5, 60 ];      // PDF export is expensive
 ```
 
 ---
