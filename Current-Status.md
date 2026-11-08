@@ -1,66 +1,75 @@
-# Current status and limitations
+# Current release status
 
-Baseline reviewed September 6, 2026 against `main` commit `a3b20963`. The extension manifest still reports **1.5.95**; fixes after the September 2 tag are on `main` and described under **Unreleased**. A checkout of the tag does not include those fixes.
+**Public prerelease v1.8rc1, November 7, 2026.** Manifest 1.8.0-rc.1 uses the
+qualified internal rc.3 runtime. The owner authorized commit, push and publication
+as a testing candidate, not final production 1.8. Normal-use performance is
+reported satisfactory; reference timing and remaining physical/manual checks
+remain disclosed. Follow the required migration and search cleanup before
+reopening readers. See [candidate testing](https://github.com/slickdexic/Layers/blob/v1.8rc1/docs/V1_8_CANDIDATE_TESTING.md).
 
-## History implementation progress
+The [Milestone 1 release checklist](https://github.com/slickdexic/Layers/blob/codex/l01-publication-admission/docs/MILESTONE_1_RELEASE_CHECKLIST.md) defines the
+remaining work. This summary does not add requirements or turn a scoped result
+into complete release acceptance. Older dated investigation notes describe their
+original checkpoint, not the current activation state.
 
-**Page-owned history is not wired into the editor or public APIs. Existing Layers saves remain on the legacy path and are not revision-compliant.** Internal progress as of September 10, 2026:
+## Implemented and qualified in recorded scopes
 
-| Stage | Implemented internally |
+| Area | Current evidence and limits |
 | --- | --- |
-| H1/H2 | Genuine revision persistence and a strict versioned snapshot model |
-| H3a | Owner edit/create authorization and visibility-aware exact historical reads |
-| H3b | Exact local source validation, including a real archived-image upload/replacement test |
-| H3c | Integrated publication service with final permission rechecks, combined-slot saves and conflict handling |
-| H3d (partial) | Unregistered API request boundary with POST/CSRF, input limits, rate limiting and safe errors |
+| Native ownership/history | Images, slides and PDF layer sets use complete owner snapshots and atomic native publication after migration completion. The owner/file/name scope keeps equal names independent. Exact historical views, source pins and native history operations have recorded coverage; complete lifecycle/version/device acceptance is still scoped by the checklist. |
+| Integrated PDF Import | Desktop journeys cover whole-group Import, Undo/Redo, page turns, drafts, first-Save attribution, saved-session handoff, owning-page return and reopen. Missing-target PDF workflows have native acceptance evidence. These are integrated journeys, not inactive-helper counts. |
+| Save outcomes/recovery | Native consecutive Saves, stale refusal, disjoint Check/reconciliation, explicit recovery Save and the committed-Save/lost-response case pass in recorded desktop scopes. Refusals preserve local work and history. |
+| MediaWiki versions/upgrade | Native 1.44.6 and 1.45.3 checkpoints exist. The 1.5.95/MySQL upgrade rehearsal on 1.44.6 preserves recorded data and passes post-upgrade Save/reopen and safe reruns. Other deployment combinations and intended-wiki recovery still need their applicable checks. |
+| HTTP/access/data | Recorded checks cover private reads, exact PDF delivery, token/method refusal, role/protection/revocation and visibility/deletion transitions. A retained-legacy-row deletion defect and six request-limit bypasses were corrected and replayed. This is bounded coverage, not a complete current security audit. |
+| Viewer and page presentation | Approved overlays are the normal owner-page entry points. Ordinary embeds add no owner/revision captions or temporary set list. Image/slide Download offers PNG first and PDF separately; PDF Download is PDF only. Output/navigation checks retain their recorded scopes. |
+| Server performance | Five 100-layer Saves take 98–122 ms; historical page responses take 97–447 ms on the isolated local-disk fixture. This meets the measured one-second server budget, not browser-paint/device or formal cold-cache acceptance. |
+| Delivery documentation | Primary installation/upgrade, author syntax, named sets, permissions, native API, settings, FAQ and troubleshooting guidance distinguish the candidate from legacy storage. Upgrade instructions include exact version selection, backup, rehearsal, completion, verification and recovery. |
 
-The combined core suite passed **96 tests / 244 assertions** on MediaWiki 1.45.3. Alternate-path admission, production registration, HTTP/browser acceptance, historical viewers, source retention and adoption remain pending. The experimental [API contract](https://github.com/slickdexic/Layers/blob/main/docs/PAGE_OWNED_API_CONTRACT.md) does not describe a normally available endpoint. See the [format contract](https://github.com/slickdexic/Layers/blob/main/docs/PAGE_OWNED_DOCUMENT_FORMAT.md) and [implementation contract](https://github.com/slickdexic/Layers/blob/main/docs/PAGE_OWNED_HISTORY_IMPLEMENTATION.md) for exact evidence, limits and remaining gates.
+See the [native PDF checkpoint](https://github.com/slickdexic/Layers/blob/codex/l01-publication-admission/docs/PDF_IMPORT_NATIVE_ACCEPTANCE.md),
+[MediaWiki 1.44 checkpoint](https://github.com/slickdexic/Layers/blob/codex/l01-publication-admission/docs/MEDIAWIKI_144_NATIVE_ACCEPTANCE.md),
+[HTTP checkpoint](https://github.com/slickdexic/Layers/blob/codex/l01-publication-admission/docs/MILESTONE_1_HTTP_PRIVACY_ACCEPTANCE.md) and
+[performance scope](https://github.com/slickdexic/Layers/blob/codex/l01-publication-admission/docs/PAGE_HISTORY_PERFORMANCE.md) for the boundaries of those
+results. Repository publication does not prove separate GitHub-wiki or
+mediawiki.org publication.
 
-## Supported content
+## Remaining before Milestone 1 acceptance
 
-Layers annotates **images**, individual **PDF pages**, and **standalone slides**. Slides do not need a background file. Text, callouts, drawing tools, named sets and the canvas viewer are shared across these uses. PDF rendering additionally depends on MediaWiki's document thumbnail support.
+1. Close only the unproved native version/device/keyboard and viewer/export
+   combinations in the existing release matrix. Print preparation is not
+   physical Print/OS-dialog acceptance; an emulated narrow viewport is not a
+   complete physical touch-device qualification.
+2. Complete the relevant current security/data review and remaining reference
+   performance checks. Reuse valid evidence and rerun a passing suite only when
+   a new change or unresolved concern justifies it.
+3. Finish release packaging and external publication-source checks, verify
+   required assets/tests and private-data exclusion, and rehearse recovery on
+   the intended wiki copy. Previously migrated data needs its own reconciliation
+   review; a successful fresh migration does not relabel old history.
+4. Publish the reviewed release candidate with exact-commit CI and explicit
+   limitations, then complete owner acceptance. Assign the final release/tag
+   only at that checkpoint.
 
-## Implemented versus planned
+Use [known limits](https://github.com/slickdexic/Layers/blob/codex/l01-publication-admission/docs/KNOWN_ISSUES.md) for qualifications and
+[release preparation](https://github.com/slickdexic/Layers/blob/codex/l01-publication-admission/docs/RELEASE_PREPARATION.md) for the delivery checklist.
+Intermediate commits preserve reviewed work; they do not declare the milestone
+accepted.
 
-| Capability | Current behavior |
-| --- | --- |
-| Editing and viewing | Canvas editor, named sets, inline viewer, lightbox, client-side image export and print/download workflows |
-| Layer revisions | Separate Layers database revisions; default retention is 50 per named set and document page |
-| Owning article history | **Not implemented.** Saving annotations does not reliably create a revision of the embedding article |
-| History tracking configuration | `LayersTrackChangesInRecentChanges` attempts unchanged-content saves; it is **not a reliable audit trail** |
-| MediaWiki text search | No dedicated annotation-text indexing. Slide-name and layer-panel filters are not wiki full-text search |
-| Cargo | Gallery integration can choose a named layer set from query results |
-| Cargo annotation rows / field bindings | **Planned**, not currently implemented |
-| Server export fidelity | Some saved properties and failure cases remain unsupported; inspect important exports |
+## Required milestone order
 
-For slide-based SOPs, do not treat the current extension as providing controlled-document revision history, searchable slide content, approval/sign-off or immutable records. These are the next development priorities: **page revisions → MediaWiki search → queryable Cargo annotation text**, across all three content types. See the [design proposal](https://github.com/slickdexic/Layers/blob/main/docs/proposals/CARGO_SEARCH_PAGE_HISTORY.md).
+1. Page ownership and native page history.
+2. Layer text discoverable through MediaWiki built-in search.
+3. Cargo integration readiness.
+4. Cargo integration.
+5. Clickable layer-object links on wiki-page images, slides and PDF pages,
+   never in the lightbox.
 
-## Fixes on main after 1.5.95
+Later functionality must not hold up earlier milestones. A source listing or an
+implemented hook is not proof that search, Cargo or links have passed acceptance.
+The [project charter](https://github.com/slickdexic/Layers/blob/codex/l01-publication-admission/docs/PROJECT_CHARTER.md) remains the finish line.
 
-- File-set renaming now performs its database update.
-- Deleting/renaming across PDF pages verifies ownership of every affected page.
-- New revisions retain server-generated creator metadata through pruning.
-- Failed buffered saves keep unsaved work open; page restores retain set/background context.
-- Stale editor page responses and lightbox image callbacks no longer overwrite the current view.
-- Cached server exports are bound to the source title as well as file content/key.
-- Zero-opacity lightbox backgrounds remain transparent.
+## Dated records
 
-Old unbound export cache files are intentionally not served; regenerate the export. Legacy sets whose creator revision was already pruned and which lack creator metadata require `layers-admin` for deletion/renaming. They remain editable. No schema migration was added by these fixes.
-
-R6.08 follow-up on September 6: strict save-container validation now rejects malformed requests before writes. Explicit empty-list clears remain supported. Standalone PHPUnit passed 802 tests / 1,878 assertions with one skipped; see the [implementation record](https://github.com/slickdexic/Layers/blob/main/docs/SAVE_PAYLOAD_CONTRACT.md). The original checkpoint results below are retained as dated evidence.
-
-## Open findings
-
-The [codebase review](https://github.com/slickdexic/Layers/blob/main/codebase_review.md) records the evidence and severity. Remaining findings include intent-like set names, stale draft cleanup, incomplete/error-prone exports, foreign-file cache invalidation, slide creation rate limiting, misleading substitute tests, vendored dependency auditing, default-set naming inconsistencies, and the unreliable audit option (R6.19). This list is a scope statement, not an exhaustive security certification.
-
-## Verification snapshot
-
-On September 6, 2026: `npm test` passed **180 suites / 14,310 JavaScript tests** and repository guards. PHP lint/style/MinusX passed; PHPUnit ran **686 tests / 1,475 assertions, one skipped**. Two existing duplicate test-stub style warnings remain. Coverage was not remeasured, so no current coverage percentage is claimed.
-
-A controlled Chromium probe reproduced and verified the lightbox scaling fix on the local wiki. A complete browser E2E suite, live database concurrency test and LTS backport verification were not performed for this checkpoint. Test counts do not establish that every workflow is correct.
-
-## Branches and upgrades
-
-`main` requires MediaWiki >=1.44 according to `extension.json`; use a supported MediaWiki release and that release's PHP/database requirements. `REL1_43` is the separate 1.43 branch; do not assume every main-branch fix is already backported. `REL1_39` is unmaintained. Check the destination branch's changelog before an upgrade.
-
-Back up the wiki database, uploads and configuration. Update the extension and run MediaWiki's database updater before use. Preserve old assets and Layers rows in backups: an article-only wikitext export is not a complete backup of annotations.
+Previous investigation status remains in
+[Git history before this refresh](https://github.com/slickdexic/Layers/blob/2493998a9dad7f36182c0e1d88cef689b2694429/docs/CURRENT_STATUS.md).
+Retained private fixtures, logs, reports and local Git ancestry are not release
+contents. Their preservation does not require publishing them.

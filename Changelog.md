@@ -2,7 +2,175 @@
 
 All notable changes to the Layers MediaWiki Extension will be documented in this file.
 
+## [1.8.0-rc.1] - 2026-11-07
+
+First public release candidate, tagged **v1.8rc1**, based on the qualified local
+rc.3 candidate. Earlier rc.1–rc.3 labels below identify internal test builds.
+
+- Page-owned layer sets on images, slides and whole PDFs, with native revision
+  history, restore/Undo, independent copies and draft/conflict recovery.
+- Retained legacy records no longer supply search after migration. Cleanup
+  removes obsolete indexed terms even when Layers associations are gone.
+- Native search indexing works on both MediaWiki 1.44 and 1.45.
+- Import explains independent copying, matching source names/files, source-page
+  search, Append/Replace, Undo and Save.
+
+**Upgrade requirement:** keep reader/editor access restricted until the reviewed
+migration and search cleanup succeed; follow [UPGRADING](docs/UPGRADING.md).
+Recovery records and source files are preserved. Publicly served unmigrated
+legacy search is outside this candidate's qualification.
+
+**Prerelease:** owner testing reports fast normal use. The retained 312.4 ms
+image-to-layer measurement against 300 ms and remaining physical-device,
+accessibility and Print acceptance are disclosed; this is not final 1.8.
+
+## Internal test build 1.8.0-rc.3 - 2026-11-07
+
+Correct automatic search indexing on MediaWiki 1.44, whose native revision
+event has a different name from 1.45. Both versions now dispatch to the same
+guarded indexing path. Retains rc.2's migration cleanup and Import guidance.
+Rc.2's installed 1.44 qualification failed; it is superseded by this candidate.
+The production release gates and required upgrade sequence remain unchanged.
+
+## Internal test build 1.8.0-rc.2 - 2026-11-07
+
+Testing candidate with the approved migration/search boundary. Completed
+migrations search only current owning page revisions; retained recovery rows
+cannot restore obsolete layer text. Post-migration cleanup scans all current
+pages and refuses disabled search updates. Upgrades must complete migration
+and search cleanup before reopening to readers. Includes the approved Import
+dialog guidance explaining source eligibility and independent copying.
+
+**Not a production release.** Publicly served unmigrated legacy search remains
+outside this candidate's qualification. Performance, physical accessibility/device
+acceptance and exact-commit hosted CI remain open. See [candidate testing](docs/V1_8_CANDIDATE_TESTING.md).
+
+## Internal test build 1.8.0-rc.1 - 2026-11-07
+
+Testing candidate for page-owned layer sets and native page revision history.
+Includes image, slide and whole-PDF editing, history/restore, source-pinned viewing,
+exports, recovery, reader batching and reader snapshot reuse. Includes stricter
+link-policy refusal and the latest legacy-search refresh safeguards.
+
+**Not a production release.** Legacy search can retain restricted terms until
+refresh jobs complete; full privacy closure, reference performance and physical
+accessibility/device acceptance remain open. Use synthetic/non-sensitive data
+for candidate testing. See [candidate testing](docs/V1_8_CANDIDATE_TESTING.md).
+
 ## [Unreleased]
+
+- Accept the reusable overlay foundation (J114A/A1, October 5): callbacks preserve both controls, Edit requires authorization, mounting honors existing focus without moving it, and disposal is reliable. Full lead JavaScript/static gates pass 15,211 tests / 208 suites; runtime-only `8066cc70` is confirmed pushed. Page-owned bootstrap/viewer integration remains unfinished and the top box remains a temporary UI-10 gap. Qualified PDF evidence passes 34 native tests / 318 assertions; visible native quality loss requires architect review of exact-version pdf.js delivery before integration.
+- Accept corrected native gallery occurrence and whole-layer-set copy migration (M2/N, October 5): preserve explicit/nested selectors, live parser ownership, caption/alt text, one file-scoped PDF-group name, template constraints and exact selected-member identity. Recheck admitted source owners, base visibility and incoming media pins across preparation/synchronous save callbacks; preserve self-owned embed rewrites and native deferred tags/undo. No metadata/output activation or ordinary migration command. UI-10 overlays/full-size viewer remain the next owner-directed priority.
+- Accept the bounded legacy PDF selected-member correction (J113L, October 4): native template/embed payloads, dimensions and page selection agree; missing members do not borrow another PDF page. Lead L/M filter passes 94 tests / 1,263 assertions. The returned gallery change remains unaccepted after explicit-template/nested-render failures and is assigned corrective work in J113M2. Whole-set copy regressions are demonstrated and delegated in J113N; no migration, metadata or output activation.
+- Correct legacy File-page PDF editor selection (J113E, October 4): select the owning file, normalized layer-set name and effective internal page. Grouped PDF pages keep one name. Older split names remain compatible only with matching retained migration metadata; ambiguous or unavailable requests keep the existing list. Stored names, listing entries, pre-migration behavior and output activation are unchanged.
+- Count PDF pages under one normalized layer-set name in parser compatibility lookup (J113D, accepted October 4). Preserve first stored spelling, exact-name precedence, file isolation and native exact-page routing. Transitional single-set show intent remains unchanged; this does not activate the final Default rule.
+- Add a read-only administrator audit of retained file/PDF migration records (J113C, October 3). Exact owner/revision access and deterministic IDs are checked against retained source metadata, including older saves and versions. Reports preserve literal names and expose split PDF labels or conflicting evidence; they do not rename, merge, compare layer payloads or activate migration output.
+- Correct direct-file migration's PDF page selection (J113B, October 3): use the native effective page for aliases, repeated/invalid options and page-count bounds, preserving the selected page's exact layer payload and source. Missing page content never borrows another stored page. Naming/output and template/gallery metadata behavior remain unchanged; broader migration transition and activation are still pending.
+- Add inactive bare-name output support for direct-embed rewriting and scoped rename (J113A, October 3). The optional mode verifies the actual replacement against the intended owner/file/name and refuses unsafe matched output as a whole. Production callers retain their existing output; migration activation and removal of owner IDs from existing text remain unfinished.
+- Correct the approved layer-set terminology (October 3): copy, edit, rename, history, restore and related messages say “layer set” or “layers”; the copy picker and confirmation both say “Copy a layer set from another page”. New history summaries use the corrected terms. Existing history text and internal message/API identifiers remain unchanged. A Pen path is labelled “Freehand layer”; drawing-tool/action language stays.
+- Preserve existing layer styles during font edits (October 3): changing Font Size applies only the requested properties, retaining text color, explicit or transparent fills and font family. Tool defaults still update for newly created layers. Existing saved content is not rewritten automatically.
+- Optional Cargo rows per layer (October 1): `{{#layers_cargo_store:_table=Name|_rows=layers}}` stores one row for each page-owned layer with projected visible text or a link target, so Cargo can query either value. Link-only layers are stored with blank text; hidden text remains excluded. This uses a separate table and does not change the existing one-row-per-stored-surface mode or its legacy field names, including `drawing_text`. For PDF content, each stored annotated-page surface has its own row. Unsupported row modes show a translated error.
+- Page-owned layer links reach MediaWiki link tables and search (October 1): internal links from the Layers slot appear in **What links here** and missing pages are tracked; external URLs appear in `Special:LinkSearch`. A `LinksUpdate` hook restores current slot metadata when MediaWiki 1.45's Parsoid combined output omits secondary slots, without rendering the JSON slot. Search indexes each link target in raw and spaced form, including targets on hidden layers, while hidden text and layer names stay out. Existing pages need a core links refresh and the Layers search reindex script. Viewer links and authoring controls are still not implemented.
+- Undo of a drawing edit (September 30): on a page history line whose edit changed drawings, core's undo (which restores only the text and did nothing) is replaced by "undo drawing: <name>" links to the drawings' earlier versions.
+- The editor lists other pages' drawings and copies one (September 30): "Copy from another page" in the page-owned editor searches pages by title (`action=layersdrawings`) and opens `Special:CopyLayersDrawing` for the chosen drawing, which becomes a new drawing of this page with its source in the revision summary.
+- Upgrade guide rehearsed (September 30): undoing the migration and migrating again needs a links refresh in between, and a refresh after the migration is recorded erases what the migration needs; the shared-set and adoption browser specs were repaired for the unmigrated state.
+- Upgrade guide (September 29): `docs/UPGRADING.md` takes a 1.5.x wiki through the updater, a links refresh, the migration's dry run, `--commit` and `--undo`, and lists every reason the dry run can give.
+- The legacy editors lead to page drawings after the migration (September 29): the File page lists its own drawings with view and edit links, `action=editlayers` opens the one it names, and the shared-slide pages send people to the slide's page. The "Edit layers" tab no longer appears twice, and the slide and export special pages have aliases.
+- Galleries follow the migration (September 29): images in `<gallery>`, Cargo galleries and `{{#layers_hint:}}` record the sets they show, so search and the migration see them; the migration copies them, and a latest set whenever it becomes the page's only drawing of that file; afterwards a gallery image shows the page's own drawing (an unnamed one as `layerset=on`), and images outside a page parse show no shared set.
+- The test wiki is migrated (September 29). A bare file name also finds a numbered copy of that file, for templates that show several files with one set name; edit and create links and renames understand bare names after the migration; recording completion purges pages that showed shared sets; `meta=siteinfo` reports `layerspagehistorymigrated`.
+- After the migration (September 29): bare `layerset=<name>` and `{{#Slide:<name>}}` mean the page's own drawing, `layerset=on` its only drawing of that file; shared sets are read-only (`layers-shared-sets-migrated`); a parser option in the cache key re-renders every page when the migration is recorded or undone.
+- The migration can be undone (September 29): `--undo` puts pages back as they were before its edits, where nobody has edited them since, and deletes the pages it created; a finished unscoped run is recorded in `updatelog`.
+- Page-owned file embeds keep the replaced image's border, margin and alignment, so the page does not move; the migration lists slide embeds the legacy parser refused, sets missing from the current file version and unmoved template sets, and a scoped dry run plans step 1 as needed (September 29).
+- Migration step 3 (September 29): a shared slide that no page shows gets a new page `Slide:<name>` showing its sets, which step 2 then copies into it. `--file`, `--page` and `--slide` limit a run to one file, page or slide.
+- Migration step 2 (September 29): pages that show shared sets and slides get their own copies in one bot edit, and their direct embeds are rewritten to name them; sets shown through templates are copied under their own name.
+- Migration step 1 (September 29): `maintenance/migrateLayersToPageHistory.php` lists, and with `--commit` makes, one bot edit per `File:` page that turns the file's current shared sets into drawings of that page. The legacy converter used by adoption now accepts older saves without `ownerId` or background settings.
+- Drawings in page history are on by default (September 29): `$wgLayersPageDrawingNamespaces` (default: content namespaces and `File:`) replaces the retired `$wgLayersPageOwnedPilotEnabled`, `$wgLayersPageOwnedPilotOwners` and `$wgLayersPageOwnedPilotNamespaces`; pages that own drawings always keep them.
+
+- Copying another page's drawing (pilot, September 29): an embed naming another page's drawing offers editors "Copy … to this page"; the copy becomes a new drawing of this page and its revision summary names the source page and revision.
+
+- New drawings from embeds (pilot, September 29): an embed naming a drawing its page does not have yet offers editors "Create page drawing"; the first save adds it.
+
+- Edit summaries for drawing saves (pilot, September 29): the page-owned editor has a Summary field; an empty one gets an automatic summary naming each drawing added, edited, renamed or removed.
+
+- Renaming drawings in the editor (pilot, September 29): the page-owned editor shows the drawing's name with a Rename button; the new name is saved with the next save, which also updates the page's embeds that name the drawing.
+
+- Accessibility fixes (September 28): the page's drawing links meet the 24 px target size; the editor's panel divider has a name and value and resizes with the arrow keys; the layer list no longer contains its announcer; the fill type select is labelled (J84).
+
+- Edit links name the drawing (pilot, September 28): a page's "Edit page drawing" link for an embed that names a drawing shows the drawing's name rather than the `<pageId>:<name>` reference or the file name (J82).
+
+- Restoring a drawing from the viewer (pilot, September 28): submitting the restore form after the page has changed now says the page has changed since the version was opened, instead of that the version cannot be restored (J81).
+
+- Renaming a drawing keeps its embeds working (pilot, September 28): a save that changes a page-owned drawing's name rewrites the page's embeds naming it in the same revision.
+
+- Adoption writes named embeds (pilot, September 28): making a shared slide or file drawing owned by the page rewrites its embed to `{{#Slide:<pageId>:<name>}}` or `layerset=<pageId>:<name>`, naming the drawing after the slide or set (with a number if taken). `{{#layers_fields:}}` accepts `<pageId>:<name>` for page drawings.
+
+- Embeds can name a page's drawing (pilot, September 28): `[[File:X|layerset=<pageId>:<name>]]` and `{{#Slide:<pageId>:<name>}}` show the page's own drawing of that name, with edit links; anything else shows no drawing and never shared data.
+
+- Drawing names are unique on their page (pilot, September 27): a new or changed page-owned drawing needs a name no other drawing on the page has (ignoring case, spacing and underscores) that can be written into an embed; a refused save names it. Adopting a second drawing with a taken name adds a number ("default 2"). First step of the charter's decision that drawings belong to their page.
+
+- Refused saves are explained once (September 27): the page-owned editor no longer refuses a save on its own checks, so page history's refusal, which names the layer and property, reaches the user (J79). The ordinary editor's validation notice was missing its message and its limits ("between $1 and $2"); both are filled in, and a failed ordinary save shows one notice instead of up to three, none of them the English "Check browser console (F12)". The i18n wiring check now sees `window.layersMessages.get()` calls.
+
+- Page values in shared layer sets and slides (September 26): `{{#layers_fields:}}` also accepts `File:Name` (every shared set of that file the page shows) and `Slide:Name`, so Cargo data can fill `{{name}}` tokens in annotations without the page history pilot. The full-size view, print and download use the same values; server-rendered thumbnails and PDF exports keep the tokens.
+
+- Pages are found by the drawings they show (September 26): a page that shows a shared layer set (`[[File:…|layerset=…]]`, including from templates) or a slide (`{{#Slide:}}`) is indexed with that set's current text, recorded while parsing in the page property `layers-shown-sets`. Pages are reindexed on edit, on links refresh, and when a set they show is saved, deleted or renamed. Run core's `refreshLinks.php` once for existing pages. Gallery embeds and `layerset=id:` references are not covered.
+
+- Drawings show values from the page (pilot, September 26): `{{#layers_fields: drawing ID | name = value }}` on the owner page fills `{{name}}` tokens in a page-owned drawing's text where the page shows the drawing. Values are expanded wikitext turned into plain text, so they can come from `#cargo_query`, templates or other parser functions, and update whenever the page is rendered again. The drawing, its history, search and Cargo rows keep the tokens.
+
+- Anonymous readers' page-owned drawings are cacheable (pilot, September 26): an anonymous `layersread` binding read of a page's current revision is sent as public for `$wgLayersBindingReadMaxAge` seconds (new setting, default 300; 0 disables), so browsers and a CDN can serve page views' drawings. Logged-in readers, older revisions, snapshot reads, errors and private wikis stay private.
+
+- File layer sets are searchable (September 26): a file's `File:` page is indexed with the text of the latest revision of each of its layer sets (visible text, text box and callout layers; all PDF pages; sets from earlier file versions). Saving, deleting or renaming a set reindexes the page; `maintenance/reindexPageDrawings.php` now also covers existing files. File results show no drawing snippet (core does not run `ShowSearchHit` for them), and pages that only embed a file are not found by its layer text. The search ingress and hooks are renamed `DrawingSearchIngress` and `DrawingSearchHooks` and are registered on every wiki.
+
+- Refused page-owned saves name the layer (pilot, September 26): `layerspublish` reports which layer, and where possible which property, the server would drop or change, still under the `layers-invalid-snapshot` code, and the editor shows that message instead of "Publication failed: layers-invalid-snapshot". New messages `layers-invalid-snapshot-property` and `layers-invalid-snapshot-layer`.
+
+- Properties panel values save as set (September 26): marker values keep labels such as "1A" (up to 16 characters) instead of being dropped; the panel's stroke width stops at the server's 100 and a text layer's text stroke width at 20; enabling text shadow writes its colour in the server's form; radial gradients no longer carry an `undefined` angle, which blocked page-owned saves; server exports draw "letter circled" markers as letters.
+
+- Arrows and cleared properties in page-owned drawings (pilot, September 26): a page-owned drawing containing an arrow could not be saved ("Invalid editor snapshot"), because the arrow tool left three options `undefined`. The tool now sets them only when chosen, and the page-owned editor publishes any property cleared to `null` or `undefined` (for example a gradient switched back to solid) as absent.
+
+- Page-owned editor output saves unchanged (pilot, September 26): drawings with markers, blend modes, dimensions or empty text boxes no longer fail to publish with `layers-invalid-snapshot`. The server keeps the marker font size adjustment and comma-separated font lists and accepts empty text on text boxes, callouts and dimensions; ordinary saves stop dropping these too. The properties panel writes `blendMode` instead of the retired `blend`, the editor canvas draws `blendMode`, and unset dimension tolerances are omitted. Reopening the editor after a save no longer offers that save's own backup for recovery.
+
+- Search snippets from drawings (pilot, September 26): a page found only through words in its page-owned drawings shows the matching drawing text, highlighted, as its `Special:Search` snippet instead of unrelated page text.
+
+- Namespace enrollment for page history (pilot, September 26): new `$wgLayersPageOwnedPilotNamespaces` (default empty) enrolls every page of the listed namespaces, in addition to the exact titles in `$wgLayersPageOwnedPilotOwners`. Enrollment only lets ownership start; all guards stay keyed to owned drawings.
+
+- Page history draws every layer type (pilot, September 26): page-owned drawings may contain image layers, Shape Library shapes and emoji, markers and layer folders; the page-owned editor offers those tools again, and publication and adoption accept them. The page-history painter now also applies layer blend modes, which it previously ignored.
+
+- Page-owned drawing text in Cargo (pilot, September 26): `{{#layers_cargo_store:}}` in a template with `#cargo_declare` stores one row per page-owned drawing (ID, label, kind, pinned file and PDF page, visible layer text) through Cargo's own `#cargo_store`, so Cargo refreshes the rows on every save, drawing-only saves included. Registered only when Cargo is installed; shows nothing on the page. Legacy file sets are not covered.
+
+- Searchable page-owned drawing text (pilot, September 26): core database search indexes a page's text together with the labels and visible text, text box and callout layers of its page-owned drawings, and reindexes on drawing-only saves. New `maintenance/reindexPageDrawings.php` indexes existing pages. Engines that index content handler data, such as CirrusSearch, get the same text in `auxiliary_text`. Legacy file sets are not covered.
+
+- Drawing changes on diff pages (pilot, September 26): diffs of pages that own drawings show each added, removed or changed drawing at both revisions, fetched per reader like page drawings. Page-history rows now link image and PDF drawings to the viewer, not only slides.
+
+- Restore an earlier drawing version (pilot, September 26): `Special:ViewLayersPage` offers editors "Restore this version" for an earlier version of a page-owned drawing. It publishes one tagged revision replacing only that drawing, and refuses stale or repeated submissions.
+
+- Rollback restores page-owned drawings (pilot, September 26): outside publication, a save may set the drawing slot only to the exact drawings of an earlier, visible revision of the same page, by a user with `editlayers`. Native rollback of drawing edits now works; another page's drawings, hidden drawings, new content and slot removal stay refused.
+
+- Page-owned drawings follow their page (pilot, September 26): one scope rule (`PageOwnedScope`) replaces the title checks. A page that owns drawings keeps them under any title, so owner pages can be moved; the old-title redirect cannot claim them. Undelete restores drawings only onto their own page (no page at the title, one deleted page, its ID free) and otherwise refuses with `layers-restore-drawings-denied`. Import and merge stay refused wherever drawings are involved; enrolled titles that own nothing behave like ordinary pages.
+
+- Shared file drawings can be adopted into page history (pilot, September 26): on a pilot owner page, `[[File:X|layerset=name]]` (and `page=N` for PDFs) is offered for adoption like shared slides. The offer and confirmation are pinned to the file version shown (`filets`); a re-uploaded file refuses the old confirmation. Adoption rewrites the embed to `layersbinding=` in place and stores an image or PDF surface with that version's (or page's) geometry. The adoption notice no longer says only slides.
+
+- Image and PDF page-owned drawings editable (pilot, September 26): bound file embeds get edit links; the editor opens them in image mode over the exact pinned rendition with the surface's own coordinate space, and saves only layers and background visibility/opacity. Page-owned editors never fall back to the latest file version when the background fails to load.
+
+- Bound file embeds (pilot, September 26): `[[File:X|layersbinding=…]]` on a pilot owner page shows the page's drawing over the exact pinned file version; refused bindings show the plain image, never a shared drawing. The historical view stylesheet is now shipped with `ext.layers.history`.
+
+- Image and PDF drawings viewable in page history (pilot, September 26): read bundles carry MediaWiki's own rendition of the exact pinned file version (archived versions included), issued only to authorized readers; `Special:ViewLayersPage` draws image/PDF surfaces over it. Replaces the unregistered private-renderer plan.
+
+- Adoption presentation review (J64, September 26): page drawing controls are a labelled box with a real heading and Codex-token styles that follow night mode (`ext.layers.pageControls.styles`); the confirmation page uses a Codex form with Cancel and requires login; refusals are styled error boxes (the message box styles were previously never loaded) with a return link and clearer wording.
+
+- Shared slides can be adopted into page history (pilot, September 26): editors of a pilot owner page get a "Make … owned by this page" link per direct shared slide, confirmed on `Special:AdoptLayersDrawing` (GET previews without writing; POST with edit token adopts once, rate limited, tagged `layers-page-drawing`). Unrenderable drawings, stale confirmations and repeats are refused. Also fixed `layersinfo` returning `name: null` for slides opened without a set name or by revision ID, and made "most recent set" deterministic for saves in the same second.
+
+- Page-owned history pilot hardening (lead review, September 26): pages with bound slides are cached like any other page, with drawings fetched per reader through `layersread` `binding=`. Page-owned saves carry the `layers-page-drawing` change tag and run core edit filters on page-text changes. Saves cannot introduce layer types page history cannot display; stored revisions are read structurally so later validation changes never hide old history; one unavailable file no longer hides other drawings. Ordinary page markup no longer disables page-owned editing, diffs show changed properties per line, the content model is always registered, and page-owned editor code ships in its own `ext.layers.editor.pageOwned` module.
+
+- Lead review: recheck recovery destination after confirmation; isolate set-load busy state and fallback selection from stale responses; share browser cleanup with tested helper and reject malformed inventory. J24 browser acceptance remains pending.
+
+- J19–J21 review corrections: reject legacy imports when shared validation fails, retain rejected recovery UI, bind set responses to their originating request, and limit browser cleanup to exact tracked current-run names. Further recovery/integration acceptance remains tracked in J22–J24.
+
+- Executed isolated named-set browser acceptance testing (J21): verified named-set creation, single-confirmation set switching, canceled dirty switch restoration, deliberately failed set load recovery, rename persistence across reloads, independent sets, and deletion against live MediaWiki 1.45.3 on container `mediawiki-145`. Achieved two consecutive clean Playwright runs (13/13 passed) with per-run prefixing, failure-safe teardown asserting zero test-owned sets remain, and headroom preservation under `$wgLayersMaxNamedSets`.
+- Implemented single authoritative confirmation and failure-safe set switching (J20): centralized unsaved changes check in `LayerSetManager.loadLayerSetByName`, evaluating canvas and buffered pages; removed duplicate selector prompt. Retain current set, layers, and dirty status on cancellation or error, with automatic dropdown recovery. Added request generation tracking to discard stale out-of-order responses, flight-time edit snapshotting to preserve newer edits over slow loads, and clean discarded pageBuffer clearing on confirmed switch success.
+- Review-branch J16–J18 corrections: preserve unscoped/malformed legacy drafts during load, save cleanup and quota sweeps; require explicit scope for automatic migration. Remove premature dirty-state reset when switching sets. Manual legacy recovery and coordinated single-confirmation switching remain pending.
+- Canonical identifier validation now covers save, info, rename and delete. Named-set browser tests require an explicit test-owned file; complete fixture cleanup and corrected-workflow acceptance remain pending.
+
+- Reviewed J01–J05: literal explicit save identifiers, configured initial set names, slide creation rate limits and production rename tests. Malformed explicit saves now fail instead of silently choosing another set.
+- Corrected buffered-save completion so newer buffered edits and changed drafts survive an earlier save response. Draft-key collisions and browser acceptance remain tracked follow-ups; page-owned history remains unregistered.
 
 ### Fixed
 
