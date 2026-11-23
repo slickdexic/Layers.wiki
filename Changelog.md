@@ -2,6 +2,103 @@
 
 ## Unreleased
 
+## [1.8.0-rc.2] - 2026-11-22
+
+Second public Layers 1.8 testing candidate, tagged **v1.8rc2**.
+
+### PC editor accessibility
+- Keep Tab and Shift+Tab inside Emoji and Shape Library. Escape returns focus
+  to the toolbar button. Native recovery dialogs handle their own keys.
+- Keep keyboard focus within the full-screen editor and its body-mounted dialogs
+  and menus, restoring wiki access on Close. Dialog keys no longer trigger editor
+  commands behind Help, colour pickers or other active widgets.
+- Expose layer rows as a list of separately named controls, with selection and
+  toggle states available to assistive technology. Make the existing Canvas name
+  keyboard operable and retain layer controls through Undo/Redo and rebuilding.
+- Correct PDF page-counter contrast in light/dark Vector and Vector 2022 while
+  keeping annotation-blue/unsaved-red status and existing wording. Remove the
+  accessibility test's former nested-control exception. Manual screen-reader
+  acceptance remains separate from automated checks.
+
+### Editor viewport and touch navigation
+- Fit the full canvas, including its border, inside the padded usable workspace.
+  Prevent intrinsic canvas size from widening the editor beyond its screen space.
+- Centre toolbar zoom in that workspace and preserve the viewed content point
+  when the workspace resizes. Fit recentres even when its zoom already fits.
+- Support two-finger pan/pinch on the canvas or blank workspace, cancelling only
+  unfinished previews and leaving navigation out of layer history. Retain
+  one-finger editing, desktop mouse/keyboard controls and saved coordinates.
+- Add the approved touch Help sentence. Owner device recheck remains follow-up;
+  mobile usability limitations are accepted as nonblocking for PC-focused 1.8.
+
+### PDF history restoration
+- Offer Restore this version after rollback removes PDF page members. Restore
+  the complete saved PDF layer set in one native revision, preserving page text
+  and other layer sets, with unchanged source, permission and conflict checks.
+
+### Save and Close
+- Share an active Save between toolbar, keyboard and Close. Close waits through
+  publication and the final backup, avoiding a second Save and a false unsaved
+  prompt. Failed Saves and newer edits keep the editor open.
+- Defer rebuilding recovered Undo history until Continue draft; Discard and
+  Cancel retain their existing safeguards without preparing unused checkpoints.
+
+### Recovery choices
+- Replace Keep drafts unchanged with Continue draft, confirmed Discard draft and
+  open saved version, and Cancel returning to the page. Discard removes only the
+  reviewed backup after the saved editor successfully opens. A failed navigation
+  leaves the backup available. Layer visibility changes trigger a timed backup.
+- Keep other drafts and saved revisions intact, refuse changed backups, and
+  preserve interrupted-publication reconciliation checks.
+- Keep gradient controls active after native Save reorders equal object keys.
+
+### Gradient editing
+- Size radial gradients as 0–200% of the object's full envelope diagonal, with
+  precise Radius and Center X/Y percentages. Zero uses the outer stop's colour.
+- Fit plain Text linear gradients to their envelope at the selected angle.
+- Keep later property edits dirty and undoable when their history timer runs
+  during an active Save, without recording against an uncertain native base.
+- Save changes from a gradient back to Solid Color, including recovered edits
+  and the explicit cleared-gradient value already held by open editors.
+- Keep gradient controls active after normal editor history capture so repeated
+  presets, colour stops and linear/radial changes apply without reselection.
+- Render gradient fills on plain text through the shared editor/viewer renderer.
+- Preserve valid CSS gradient colour spellings and a 360-degree angle through
+  native page Save instead of refusing them as altered data.
+
+### Folder transforms
+- Use endpoint midpoints when rotating lines and arrows, and preserve the Pen
+  renderer's default stroke width during group scaling.
+- Complete consecutive folder touch gestures before double-tap handling; preserve
+  cancellation and the existing individual-layer double-tap behavior.
+- Select a folder to move its nested layers together, rotate them about a shared
+  center, or scale proportionally using its four corner handles. Hidden members
+  participate; a locked member blocks the entire operation. Each changed gesture
+  is one Undo step; Escape cancels the preview. Existing Save and recovery retain
+  ordinary member geometry and folder relationships.
+- Shift snaps rotation to 15 degrees; Alt scales from the center. Existing arrow
+  shortcuts move the folder, Alt+Left/Right rotates, and Ctrl/Command+Arrow scales
+  it proportionally. Scale limits reject the whole gesture without distortion.
+
+### Save feedback
+- Allow a verified localStorage backup when an earlier IndexedDB backup cannot
+  be read. When the current backup needs IndexedDB, verify its exact bytes
+  before Save can proceed.
+- Handle committed IndexedDB changes whose readback fails: retry verifies the
+  exact backup before proceeding; refused cleanup attempts to restore missing
+  owned copies without overwriting concurrent drafts. Continued storage failure
+  still refuses success.
+- Add the approved IndexedDB fallback when ordinary and compact local backups
+  cannot fit. Await commit and exact verification before publication; recover
+  through the existing explicit choices, preserve other writers' drafts, and
+  await asynchronous Close cleanup. Ordinary and PDF first-Save paths retain
+  known publication outcomes when a later backup fails.
+- Verify the actual compact backup written during the PDF first-Save handoff,
+  avoiding a false failure when quota requires lossless packing.
+- Show the existing localized draft-storage guidance instead of an internal error
+  key when a required backup cannot be stored. Preserve unsaved work, existing
+  drafts and the pre-publication backup requirement.
+
 ### Documentation and editor help
 - Reconcile release status, search visibility, migration/cleanup requirements and
   Import eligibility across repository guides, GitHub wiki and all three
@@ -10,7 +107,6 @@
   Import explanation; correct Pen, shape-library count, default selection and
   narrow-screen panel guidance. Include Import Image and stop advertising the
   unimplemented M/G/J shortcuts. Existing editor actions are unchanged.
-- These changes follow the immutable v1.8rc1 tag and are not included in its archive.
 
 All notable changes to the Layers MediaWiki Extension will be documented in this file.
 

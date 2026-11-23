@@ -66,6 +66,33 @@ Page turns preserve pending work. Save publishes the complete owner snapshot in
 one native revision. If Save refuses, keep the editor open and resolve the
 reported condition. Review local drafts before explicitly restoring them.
 
+## Recover local layer edits
+
+If the editor offers recovery, review the backup and choose **Continue draft**,
+**Discard draft and open saved version**, or **Cancel**. Continuing keeps the
+edits local until Save succeeds. Confirmed Discard removes only the reviewed
+backup after the saved editor opens. Cancel preserves the backup and returns
+to the page.
+
+Save requires a verified backup. If localStorage cannot hold it even after
+compaction, Layers uses IndexedDB. Keep the same browser profile and wiki
+origin. If storage fails, leave the editor open and read the warning.
+
+## Edit a folder together
+
+Select the folder row to show one box around
+its layers, including nested folders. Drag inside the box to move them together,
+use the rotation handle to rotate about their shared center, or drag a corner to
+scale proportionally. Shift snaps rotation to 15 degrees; Alt scales about the
+center. Expanded and collapsed folders behave alike.
+
+Hidden members participate and remain hidden. Unlock the folder, its ancestors
+and every member first. An empty folder has no handles. Scaling beyond a member's
+supported limits rejects the whole gesture. Escape cancels a gesture; Undo
+reverses one completed gesture. Select a child row to edit it independently.
+Save publishes the result through the owning page's normal revision history.
+For PDFs, the operation affects the active page's folder only.
+
 ## View and share
 
 Choose **View full size** on the overlay. Images/slides offer **Download PNG**
