@@ -2,14 +2,22 @@
 
 **Layers is a MediaWiki extension, not a Docker-based application. Docker is only used for our development/test environment. Layers features must not require or provide Docker workers, host supervisors, PowerShell or .NET backends.**
 
-The PDF overlay patch is **v1.8.5**, manifest **1.8.5**.
-For an existing v1.84 installation, back up the extension directory and
-replace it with the complete `Layers/` directory from the v1.8.5 archive.
-Keep your wiki configuration. This patch needs no database changes.
-Check that Special:Version shows **1.8.5** and reload open pages after
-saving your work. No template changes are needed.
+## Layers 2.0.0-alpha.1
 
-For the stable release, obtain the archive and `SHA256SUMS`
+Use a fresh, private test wiki with MediaWiki 1.44 or newer.
+[Download the prerelease and SHA256SUMS](https://github.com/slickdexic/Layers/releases/tag/v2.0.0-alpha.1)
+and follow the [fresh wiki setup and diagram test](https://github.com/slickdexic/Layers/blob/v2.0.0-alpha.1/docs/TEST_DIAGRAM_LINKS.md).
+Confirm manifest **2.0.0-alpha.1** in Special:Version. Cargo and Page Forms are optional.
+
+Keep existing installations on their current version. The
+[shared report hold](https://github.com/slickdexic/Layers/blob/v2.0.0-alpha.1/docs/SHARED_REPORT_UPGRADE.md)
+applies to wikis that published through `#layers_cargo_store`.
+Ordinary SOP tables using `#cargo_store` are separate.
+
+## Historical v1.8 instructions
+
+The checkout commands and published archive below target the earlier
+`v1.8` release. Obtain that archive and `SHA256SUMS`
 from [the v1.8 release](https://github.com/slickdexic/Layers/releases/tag/v1.8).
 Verify the checksum and follow the [migration and search cleanup guide](https://github.com/slickdexic/Layers/blob/v1.8/docs/UPGRADING.md)
 before reopening readers.

@@ -1,16 +1,14 @@
 # Action API reference
 
-Reviewed October 24, 2026. The [page-owned API guide](https://github.com/slickdexic/Layers/blob/main/docs/PAGE_OWNED_API_GUIDE.md)
-is the current entry point for native reads, publication, Import and privacy.
-Native modules are installed by the extension registration callback as well as
-extension.json. They are not all disabled or unregistered, and normal
-post-completion editor Saves no longer use shared storage.
+See `docs/ACTION_API_INDEX.md` in the M4 documentation checkout for the
+parameter lists and the [native guide](https://github.com/slickdexic/Layers/blob/97b28f452e9f0a413572ab9ee984dc38ecbc9d18/docs/PAGE_OWNED_API_GUIDE.md)
+for revision identity, publication, Import and privacy.
 
 The tables/examples below describe **legacy shared storage**, followed by
 separately scoped native endpoint notes. After migration completion,
 `layerssave`, `layersrename` and `layersdelete` refuse shared writes; they
 cannot mutate owner-page snapshots. Tagged 1.5.95 uses the older shared model.
-See [UPGRADING](https://github.com/slickdexic/Layers/blob/main/docs/UPGRADING.md) for the completion prerequisite and the
+See [UPGRADING](https://github.com/slickdexic/Layers/blob/97b28f452e9f0a413572ab9ee984dc38ecbc9d18/docs/UPGRADING.md) for the completion prerequisite and the
 [release checklist](https://github.com/slickdexic/Layers/blob/main/docs/MILESTONE_1_RELEASE_CHECKLIST.md) for acceptance.
 
 Use MediaWiki's `api.php` with `format=json`. Load `mediawiki.api` before
@@ -63,7 +61,7 @@ Delete a named set and its retained revisions.
 | --- | --- | --- | --- |
 | `filename` | string | Not declared in metadata | Uploaded file title; a File: prefix is accepted. Use slidename instead for slides. |
 | `slidename` | string | Not declared in metadata | Standalone slide name, without the Slide: storage prefix. |
-| `setname` | string | Not declared in metadata | Explicit set name. Omission selects the current set on applicable paths; do not assume a literal default set. |
+| `setname` | string | Not declared in metadata | Required. Omitting the set name returns `missingparam` before migration. |
 | `page` | integer | 1; min 1 | 1-based source PDF page; images use page 1. Not a wiki page ID. |
 | `allpages` | boolean | Not declared in metadata | Presence enables document-wide delete/rename. Omit entirely for a single page; do not send false/0 as a substitute for omission. |
 | `token` | string | Not declared in metadata | CSRF token, supplied automatically by postWithToken. |
@@ -100,6 +98,7 @@ List other pages' current layer sets that the editor may copy into the page bein
 
 | Parameter | Type | Default / range | Notes |
 | --- | --- | --- | --- |
+| `purpose` | copy, import | copy | Select the source list for copying or Import. |
 | `search` | string | Empty; up to 255 bytes | Start of a page title, optionally with a namespace. Empty lists the pages edited last. |
 | `exclude` | integer | 0 | ID of the page being edited, whose own layer sets are not listed. |
 | `limit` | limit | 10; min 1; max 20 | Maximum pages to list. |
@@ -112,8 +111,8 @@ Generate a cached server-rendered PDF for an uploaded file. Standalone slides ar
 
 | Parameter | Type | Default / range | Notes |
 | --- | --- | --- | --- |
-| `filename` | string | Not declared in metadata | Uploaded file title; a File: prefix is accepted. Use slidename instead for slides. |
-| `setname` | string | Not declared in metadata | Explicit set name. Omission selects the current set on applicable paths; do not assume a literal default set. |
+| `filename` | string | Not declared in metadata | Required uploaded file title. A File: prefix is accepted. |
+| `setname` | string | Not declared in metadata | If omitted, the most recent set across all pages is used. The cover can be blank. |
 | `width` | integer | Not declared in metadata | Server render width in pixels; configured default and server limits apply. |
 | `token` | string | Not declared in metadata | CSRF token, supplied automatically by postWithToken. |
 
@@ -202,7 +201,9 @@ and the `LayersPageOwnedPilot` service factory. This is a read preflight, not
 application or publication authority. It creates no page revision and grants no
 permission that survives the request. Whole-PDF Import is not supported here.
 
-All six parameters are required. Page/revision IDs are integers from 1 through
+The six identity parameters below are required. The optional `exacttext`
+flag returns a version 1 envelope. Parse its `data` string as JSON to
+preserve stored text. Page/revision IDs are integers from 1 through
 2147483647; member IDs are strings of at most 128 UTF-8 bytes. Native page IDs
 are internal transport identity, never author-facing wikitext or owner labels.
 

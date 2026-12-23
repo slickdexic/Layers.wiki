@@ -1,16 +1,20 @@
 # Changelog
 
-## Unreleased
+## [2.0.0-alpha.1] - 2026-12-23
 
-## [1.8.5] - 2026-12-16
+For new private test wikis only. Follow the [alpha guide](https://github.com/slickdexic/Layers/blob/v2.0.0-alpha.1/docs/TEST_DIAGRAM_LINKS.md).
+Existing wikis should stay on their current release.
 
-- Fixed missing **View full size** and **Edit layers** controls before the first Save on PDF thumbnails with an empty `link=` and a named layer set. Layers now requests the original PDF even when the thumbnail is a JPEG.
-- Existing templates can keep the file link disabled. Plain attachments stay plain. No schema update is required from 1.8.4.
+- Link parts of a diagram to wiki pages, sections or web addresses. Use a freeform polygon to outline an irregular region. Readers can click, tap or use the keyboard.
+- Insert read-only page fields into text and format their values. Cargo and Page Forms remain optional.
+- Transfer a selection between editors or PDF pages, import it from JSON, or paste a screenshot. Review unsaved changes and resolve overlapping edits.
+- Check the earlier shared versions of a migrated layer set from page history. Compare or restore a version on one owner.
+- Shared report publication through `#layers_cargo_store` remains on hold. The alpha does not retract older rows or cached output.
 
-## [1.8.4] - 2026-12-14
-
-- **Auto-number** continues across pages of a PDF layer set. If you place markers 1 and 2 on page 1, the next marker on page 2 is 3. Returning to page 1 continues at 4.
-- Page-owned sets include unsaved work and saved markers on other pages, even after reopening. The legacy per-page editor counts pages visited in the current session. Existing marker values and manual placement stay unchanged.
+- Migration keeps plain gallery cards plain and preserves layers that a separate embed made visible. Preview flags pages where a copy would unexpectedly show layers on another card.
+- Migration now finds shared layer sets beyond the first 50 template references and honours the selected PDF page even when the cover is blank. A full migration stops if it cannot verify the copies. Completed edits remain available for Undo after a late stop.
+- Migration now stops when a recorded shared image or PDF needs a File page excluded by the ownership settings. Preview lists the affected pages and files.
+- Documented the M4 shared-report upgrade hold, linked fields and native API inputs. Added checks against MediaWiki’s action metadata and the extension’s configuration defaults.
 
 ## [1.8.3] - 2026-12-08
 
